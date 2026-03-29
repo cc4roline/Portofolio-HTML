@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Karolina Hesti Utami</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blush:    #f4ddd6;
+      --rose:     #d4a0a0;
+      --dusty:    #c47f7f;
+      --mauve:    #8e5f5f;
+      --deep:     #5a3a3a;
+      --gold:     #c9a96e;
+      --gold-lt:  #e8d5b0;
+      --cream:    #faf5f0;
+      --white:    #fffcfa;
+      --text:     #3d2b2b;
+      --muted:    #8a6e6e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR ── */
+    body { cursor: default; }
+    #cursor {
+      width: 10px; height: 10px;
+      background: #5a3a3a;
+      border-radius: 50%;
+      position: fixed; top: -20px; left: -20px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform .12s ease, background .2s;
+    }
+    #cursor-ring {
+      width: 30px; height: 30px;
+      border: 1.5px solid #5a3a3a;
+      border-radius: 50%;
+      position: fixed; top: -20px; left: -20px;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width .2s ease, height .2s ease;
+      opacity: 0.4;
+    }
+
+    /* ── OVERLAY ── */
+    #overlay {
+      position: fixed; inset: 0;
+      background: var(--deep);
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      animation: overlayOut 1s ease 2.2s forwards;
+      pointer-events: none;
+    }
+    #overlay .ol-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: var(--gold-lt);
+      opacity: 0;
+      animation: fadeUp .8s ease .3s forwards;
+    }
+    #overlay .ol-sub {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      letter-spacing: .4em;
+      font-size: .7rem;
+      color: var(--rose);
+      text-transform: uppercase;
+      margin-top: .6rem;
+      opacity: 0;
+      animation: fadeUp .8s ease .8s forwards;
+    }
+    @keyframes overlayOut { to { opacity: 0; pointer-events: none; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SIDEBAR NAV ── */
+    #sidebar {
+      position: fixed;
+      right: 0; top: 0; bottom: 0;
+      width: 72px;
+      background: var(--white);
+      border-left: 1px solid var(--gold-lt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.2rem;
+      z-index: 2000;
+      box-shadow: -4px 0 30px rgba(90,58,58,.06);
+    }
+    .nav-item {
+      position: relative;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-lt);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all .3s ease;
+      background: var(--cream);
+      text-decoration: none;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: scale(1.12);
+    }
+    .nav-item:hover span, .nav-item.active span { color: var(--white); }
+    .nav-emoji {
+      font-size: 1.1rem;
+      line-height: 1;
+      display: block;
+      transition: transform .3s ease;
+    }
+    .nav-item:hover .nav-emoji { transform: scale(1.2) rotate(-8deg); }
+    .nav-item .tooltip {
+      position: absolute;
+      right: calc(100% + 12px);
+      top: 50%; transform: translateY(-50%);
+      background: var(--deep);
+      color: var(--gold-lt);
+      font-family: 'Jost', sans-serif;
+      font-size: .65rem;
+      font-weight: 300;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .7rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .nav-item:hover .tooltip { opacity: 1; }
+
+    /* ── CONTENT WRAPPER ── */
+    #main { margin-right: 72px; min-height: 100vh; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-weight: 300; letter-spacing: .35em; font-size: .65rem;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+      opacity: 0; animation: fadeUp .8s ease 2.6s forwards;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300; line-height: 1.05; color: var(--deep);
+      opacity: 0; animation: fadeUp .8s ease 2.8s forwards;
+    }
+    .hero-name em { font-style: italic; color: var(--dusty); }
+    .hero-tagline {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.4rem, 3vw, 2rem); color: var(--gold); margin-top: .8rem;
+      opacity: 0; animation: fadeUp .8s ease 3s forwards;
+    }
+    .hero-desc {
+      margin-top: 1.8rem; font-weight: 300; font-size: .9rem;
+      line-height: 1.85; color: var(--muted); max-width: 400px;
+      opacity: 0; animation: fadeUp .8s ease 3.2s forwards;
+    }
+    .hero-cta { margin-top: 2.4rem; opacity: 0; animation: fadeUp .8s ease 3.4s forwards; }
+    .btn-gold {
+      display: inline-block; padding: .7rem 2rem;
+      background: transparent; border: 1px solid var(--gold); color: var(--gold);
+      font-family: 'Jost', sans-serif; font-weight: 300; letter-spacing: .2em;
+      font-size: .7rem; text-transform: uppercase; text-decoration: none;
+      cursor: pointer; transition: all .3s ease; position: relative; overflow: hidden;
+    }
+    .btn-gold::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--gold); transform: scaleX(0);
+      transform-origin: left; transition: transform .3s ease; z-index: -1;
+    }
+    .btn-gold:hover { color: var(--white); }
+    .btn-gold:hover::before { transform: scaleX(1); }
+
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-photo-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-photo-frame {
+      width: 75%; aspect-ratio: 3/4; position: relative;
+      opacity: 0; animation: fadeUp .9s ease 3s forwards;
+      animation-fill-mode: forwards;
+    }
+    .hero-photo-frame {
+      animation: heroFloat 5s ease-in-out 3.2s infinite, fadeUp .9s ease 3s forwards;
+    }
+    @keyframes heroFloat {
+      0%   { transform: translateY(0px) rotate(0deg); }
+      25%  { transform: translateY(-10px) rotate(.4deg); }
+      50%  { transform: translateY(-16px) rotate(0deg); }
+      75%  { transform: translateY(-8px) rotate(-.4deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .hero-photo-frame:hover { filter: drop-shadow(0 20px 40px rgba(196,127,127,.35)); }
+    .hero-photo-frame::before {
+      content: ''; position: absolute;
+      inset: -12px -12px 12px 12px;
+      border: 1px solid var(--gold-lt); border-radius: 2px; z-index: 0;
+    }
+    .hero-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 2px; position: relative; z-index: 1;
+    }
+    .hero-sparkle { position: absolute; pointer-events: none; z-index: 3; }
+    .hero-sparkle span {
+      position: absolute; font-size: .9rem;
+      animation: sparklePop 3s ease-in-out infinite; opacity: 0;
+    }
+    .hero-sparkle span:nth-child(1) { top: 8%;  left: -8%;  animation-delay: 0s; }
+    .hero-sparkle span:nth-child(2) { top: 20%; right: -6%; animation-delay: .7s; }
+    .hero-sparkle span:nth-child(3) { top: 55%; left: -12%; animation-delay: 1.4s; }
+    .hero-sparkle span:nth-child(4) { bottom: 20%; right: -8%; animation-delay: 2.1s; }
+    .hero-sparkle span:nth-child(5) { bottom: 5%;  left: 10%;  animation-delay: 2.8s; }
+    @keyframes sparklePop {
+      0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+      30%  { opacity: 1; transform: scale(1.2) rotate(20deg); }
+      70%  { opacity: 1; transform: scale(1) rotate(-10deg); }
+      100% { opacity: 0; transform: scale(0) rotate(30deg); }
+    }
+    .hero-deco {
+      position: absolute; font-family: 'Cormorant Garamond', serif;
+      font-size: 16rem; font-weight: 300; color: var(--blush); line-height: 1;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none; z-index: 0; opacity: .4; user-select: none;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      display: none; min-height: 100vh;
+      padding: 80px 80px 80px 80px;
+      animation: sectionIn .5s ease forwards;
+    }
+    .section.active { display: block; }
+    @keyframes sectionIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .section-title-wrap {
+      padding-left: 0; border-bottom: 1px solid var(--gold-lt); padding-bottom: 1.5rem;
+    }
+    .section-eyebrow {
+      font-weight: 300; letter-spacing: .35em; font-size: .62rem;
+      text-transform: uppercase; color: var(--gold); margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; color: var(--deep);
+    }
+    .section-title em { font-style: italic; color: var(--dusty); }
+
+    /* ── SECTION A — PROFIL ── */
+    .profile-grid {
+      display: grid; grid-template-columns: 260px 1fr;
+      gap: 4rem; margin-top: 3rem; align-items: start;
+    }
+    .profile-photo-frame {
+      width: 100%; aspect-ratio: 3/4; position: relative; overflow: hidden;
+    }
+    .profile-photo-frame::after {
+      content: ''; position: absolute;
+      inset: 10px -10px -10px 10px;
+      border: 1px solid var(--gold-lt); z-index: 0;
+    }
+    .profile-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1;
+    }
+    .profile-info h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+      font-weight: 400; color: var(--deep); margin-bottom: .2rem;
+    }
+    .profile-info .sub-role {
+      font-size: .75rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 300; margin-bottom: 1.5rem;
+    }
+    .profile-bio {
+      font-size: .9rem; line-height: 1.9; color: var(--muted);
+      font-weight: 300; margin-bottom: 2rem;
+    }
+    .profile-details { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 2rem; }
+    .detail-item label {
+      display: block; font-size: .6rem; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--gold); font-weight: 400; margin-bottom: .15rem;
+    }
+    .detail-item p { font-size: .85rem; color: var(--text); font-weight: 300; }
+
+    /* ── SECTION B — SERTIFIKAT ── */
+    .cert-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.8rem; margin-top: 3rem;
+    }
+    .cert-card {
+      background: var(--white); border: 1px solid var(--gold-lt);
+      padding: 1.8rem; position: relative; overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease; cursor: pointer;
+    }
+    .cert-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--gold), var(--dusty));
+    }
+    .cert-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(90,58,58,.1); }
+    .cert-icon {
+      width: 40px; height: 40px; background: var(--blush); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem; font-size: 1.1rem;
+    }
+    .cert-year {
+      font-size: .62rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); font-weight: 400; margin-bottom: .4rem;
+    }
+    .cert-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.15rem;
+      font-weight: 500; color: var(--deep); margin-bottom: .3rem; line-height: 1.3;
+    }
+    .cert-issuer { font-size: .78rem; color: var(--muted); font-weight: 300; }
+    .cert-hint {
+      font-size: .6rem; color: var(--gold); letter-spacing: .15em;
+      text-transform: uppercase; margin-top: .8rem; opacity: .7;
+    }
+    .cert-card:hover .cert-hint { opacity: 1; }
+
+    /* ── SECTION C — PENGALAMAN ── */
+    .exp-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      display: grid; grid-template-columns: 160px 1fr;
+      gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--blush);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-period {
+      font-size: .72rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold); font-weight: 300; padding-top: .2rem;
+    }
+    .exp-right h4 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+      font-weight: 500; color: var(--deep); margin-bottom: .15rem;
+    }
+    .exp-place {
+      font-size: .75rem; color: var(--dusty); letter-spacing: .12em;
+      text-transform: uppercase; font-weight: 300; margin-bottom: .8rem;
+    }
+    .exp-desc {
+      font-size: .85rem; line-height: 1.85; color: var(--muted);
+      font-weight: 300; margin-bottom: 1rem;
+    }
+    .exp-gallery { display: flex; gap: .7rem; flex-wrap: wrap; }
+    .exp-img-wrap {
+      width: 90px; height: 70px; overflow: hidden; border-radius: 2px;
+      border: 1px solid var(--gold-lt);
+    }
+    .exp-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ── SECTION D — SKILL ── */
+    .skill-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+    .skill-category h4 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400;
+      color: var(--deep); margin-bottom: 1.4rem; padding-bottom: .6rem;
+      border-bottom: 1px solid var(--gold-lt);
+    }
+    .skill-item { margin-bottom: 1.2rem; }
+    .skill-meta { display: flex; justify-content: space-between; margin-bottom: .4rem; }
+    .skill-name { font-size: .8rem; font-weight: 400; color: var(--text); letter-spacing: .05em; }
+    .skill-pct { font-size: .72rem; color: var(--gold); font-weight: 300; }
+    .skill-bar { height: 2px; background: var(--blush); border-radius: 1px; overflow: hidden; }
+    .skill-fill {
+      height: 100%; background: linear-gradient(to right, var(--gold), var(--dusty));
+      border-radius: 1px; transform-origin: left;
+      animation: barGrow 1.2s ease forwards; transform: scaleX(0);
+    }
+    @keyframes barGrow { to { transform: scaleX(1); } }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+    .skill-tag {
+      padding: .3rem .9rem; border: 1px solid var(--gold-lt);
+      font-size: .7rem; letter-spacing: .1em; color: var(--muted);
+      font-weight: 300; border-radius: 20px; transition: all .3s;
+    }
+    .skill-tag:hover { background: var(--gold-lt); color: var(--deep); }
+
+    /* ── SECTION E — KONTAK ── */
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; margin-top: 3rem; align-items: start;
+    }
+    .contact-intro {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+      font-style: italic; font-weight: 300; color: var(--mauve);
+      line-height: 1.6; margin-bottom: 2rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; padding: 1rem 1.4rem;
+      border: 1px solid var(--gold-lt); background: var(--white);
+      transition: all .3s ease; color: var(--text);
+    }
+    .contact-link:hover {
+      border-color: var(--gold); transform: translateX(6px); background: var(--blush);
+    }
+    .contact-link-icon {
+      width: 36px; height: 36px; background: var(--blush); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-link-info label {
+      display: block; font-size: .58rem; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--gold); font-weight: 400;
+    }
+    .contact-link-info p { font-size: .85rem; color: var(--text); font-weight: 300; }
+    .contact-quote {
+      font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--rose);
+      line-height: 1.4; text-align: center; padding: 2rem;
+      border: 1px solid var(--gold-lt); background: var(--white);
+    }
+
+    /* ── FLOATING HINT ── */
+    .scroll-hint {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      opacity: 0; animation: fadeUp .8s ease 4s forwards; z-index: 10; pointer-events: none;
+    }
+    .scroll-hint span { font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+    .scroll-hint-line {
+      width: 1px; height: 30px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: lineDown 1.5s ease infinite;
+    }
+    @keyframes lineDown {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .section { padding: 60px 24px; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .skill-layout { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; }
+    }
+
+    /* ── MODAL ── */
+    #modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(58,35,35,.55); backdrop-filter: blur(4px);
+      z-index: 3000; align-items: center; justify-content: center;
+    }
+    #modal-backdrop.open { display: flex; }
+    #modal-box {
+      background: var(--white); width: min(620px, 92vw);
+      max-height: 90vh; overflow-y: auto; border-radius: 4px;
+      position: relative; animation: modalIn .3s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    #modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--blush); border: none; font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--deep); z-index: 10;
+    }
+    #modal-close:hover { background: var(--rose); color: var(--white); }
+
+    .modal-pdf-area {
+      width: 100%; background: var(--blush);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem; gap: 1rem; min-height: 160px;
+    }
+    .modal-pdf-preview {
+      width: 100%; height: 420px; border: none; border-radius: 2px;
+      display: none;
+    }
+    .modal-pdf-placeholder {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .6rem; color: var(--mauve); text-align: center;
+    }
+    .modal-pdf-placeholder p {
+      font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    }
+    .modal-upload-btn {
+      display: inline-block; margin-top: .4rem;
+      padding: .4rem 1.2rem; border: 1px solid var(--gold);
+      background: transparent; color: var(--gold);
+      font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+      cursor: pointer; font-family: 'Jost', sans-serif; transition: all .2s;
+    }
+    .modal-upload-btn:hover { background: var(--gold); color: var(--white); }
+    .modal-pdf-name {
+      font-size: .72rem; color: var(--mauve); margin-top: .4rem;
+      letter-spacing: .08em; display: none;
+    }
+    .modal-body { padding: 1.8rem 2rem 2rem; }
+    .modal-year {
+      font-size: .62rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .4rem;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+      font-weight: 500; color: var(--deep); margin-bottom: .3rem; line-height: 1.3;
+    }
+    .modal-issuer {
+      font-size: .78rem; color: var(--dusty); letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .modal-desc { font-size: .88rem; line-height: 1.85; color: var(--muted); font-weight: 300; }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<div id="overlay">
+  <div class="ol-script">Welcome</div>
+  <div class="ol-sub">Portfolio</div>
+</div>
+
+<nav id="sidebar">
+  <a class="nav-item" href="#" onclick="showSection('home'); return false;" id="nav-home">
+    <span class="nav-emoji">🌸</span>
+    <div class="tooltip">Home</div>
+  </a>
+  <a class="nav-item" href="#" onclick="showSection('about'); return false;" id="nav-about">
+    <span class="nav-emoji">👤</span>
+    <div class="tooltip">Profil</div>
+  </a>
+  <a class="nav-item" href="#" onclick="showSection('cert'); return false;" id="nav-cert">
+    <span class="nav-emoji">🏆</span>
+    <div class="tooltip">Sertifikat & Prestasi</div>
+  </a>
+  <a class="nav-item" href="#" onclick="showSection('exp'); return false;" id="nav-exp">
+    <span class="nav-emoji">💼</span>
+    <div class="tooltip">Pengalaman</div>
+  </a>
+  <a class="nav-item" href="#" onclick="showSection('skill'); return false;" id="nav-skill">
+    <span class="nav-emoji">⚡</span>
+    <div class="tooltip">Skills</div>
+  </a>
+  <a class="nav-item" href="#" onclick="showSection('contact'); return false;" id="nav-contact">
+    <span class="nav-emoji">✉️</span>
+    <div class="tooltip">Kontak</div>
+  </a>
+</nav>
+
+<div id="main">
+
+  <!-- HERO -->
+  <section id="home" class="active" style="display:block">
+    <div id="hero">
+      <div class="hero-left">
+        <p class="hero-eyebrow">Portfolio — 2026</p>
+        <h1 class="hero-name">Karolina <em>Hesti Utami</em></h1>
+        <p class="hero-tagline">"Software &amp; Data Enthusiast · Creative Editor"</p>
+        <p class="hero-desc">
+          IT Education Student di Universitas Negeri Surabaya. Passionate di bidang software, data, dan visual content. Selamat datang di ruang kecilku, tempat di mana karya bicara sendiri.
+        </p>
+        <div class="hero-cta">
+          <a href="#" class="btn-gold" onclick="showSection('about'); return false;">Kenali Aku →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-deco">✦</div>
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-frame">
+            <div class="hero-sparkle">
+              <span>✦</span><span>✿</span><span>✦</span><span>❀</span><span>✦</span>
+            </div>
+            <img src="karolina1.jpg" alt="Foto Profil">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A — PROFIL -->
+  <section id="about" class="section">
+    <div style="position:relative">
+      <div class="section-title-wrap">
+        <p class="section-eyebrow">About Me</p>
+        <h2 class="section-title">Tentang <em>Diriku</em></h2>
+      </div>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-photo-wrap">
+        <div class="profile-photo-frame">
+          <img src="karolina2.jpeg" alt="Profil">
+        </div>
+      </div>
+      <div class="profile-info">
+        <h3>Karolina Hesti Utami</h3>
+        <p class="sub-role">IT Education Student · Universitas Negeri Surabaya</p>
+        <p class="profile-bio">
+          Halo! Aku Karolina, mahasiswa semester empat Pendidikan Teknologi Informasi di Universitas Negeri Surabaya. Aku punya ketertarikan besar di bidang software dan data, mulai dari bagaimana sistem dibangun hingga bagaimana data dianalisis untuk menghasilkan solusi yang efektif dan bermakna. Di luar akademik, aku juga suka berkarya lewat konten visual menggunakan Canva dan CapCut. Aku percaya skill teknis dan kreativitas bisa saling melengkapi untuk menghasilkan karya yang informatif sekaligus engaging.
+        </p>
+        <div class="profile-details">
+          <div class="detail-item"><label>Nama</label><p>Karolina Hesti Utami</p></div>
+          <div class="detail-item"><label>Pronouns</label><p>She / Her</p></div>
+          <div class="detail-item"><label>Asal</label><p>Sidoarjo, East Java</p></div>
+          <div class="detail-item"><label>Universitas</label><p>Universitas Negeri Surabaya</p></div>
+          <div class="detail-item"><label>Jurusan</label><p>Pendidikan Teknologi Informasi</p></div>
+          <div class="detail-item"><label>Angkatan</label><p>2024 — Sekarang</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B — SERTIFIKAT & PRESTASI -->
+  <section id="cert" class="section">
+    <div style="position:relative">
+      <div class="section-title-wrap">
+        <p class="section-eyebrow">Achievements</p>
+        <h2 class="section-title">Sertifikat &amp; <em>Prestasi</em></h2>
+      </div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card" onclick="openModal('cert1')">
+        <div class="cert-icon">🥉</div>
+        <p class="cert-year">Jun 2023</p>
+        <p class="cert-title">Juara 3 — Band Competition 2023</p>
+        <p class="cert-issuer">Sekolah Tinggi Ilmu Ekonomi Indonesia Surabaya (STIESIA)</p>
+        <p class="cert-hint">Klik untuk detail →</p>
+      </div>
+      <div class="cert-card" onclick="openModal('cert2')">
+        <div class="cert-icon">©️</div>
+        <p class="cert-year">Nov 2025</p>
+        <p class="cert-title">Copyright Registration Letter — Tribuna</p>
+        <p class="cert-issuer">Direktorat Jenderal Kekayaan Intelektual · ID: EC002025191690</p>
+        <p class="cert-hint">Klik untuk detail →</p>
+      </div>
+      <div class="cert-card" onclick="openModal('cert3')">
+        <div class="cert-icon">📄</div>
+        <p class="cert-year">Des 2025</p>
+        <p class="cert-title">Publikasi — Perancangan UI/UX Aplikasi Perpustakaan Digital Pustakara</p>
+        <p class="cert-issuer">Jurnal Teknologi Pendidikan Dan Pembelajaran</p>
+        <p class="cert-hint">Klik untuk detail →</p>
+      </div>
+      <div class="cert-card" onclick="openModal('cert4')">
+        <div class="cert-icon">🎓</div>
+        <p class="cert-year">Des 2024</p>
+        <p class="cert-title">Peserta LKMM Pra-TD Informatika 2024</p>
+        <p class="cert-issuer">Fakultas Teknik — Universitas Negeri Surabaya</p>
+        <p class="cert-hint">Klik untuk detail →</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- C — PENGALAMAN -->
+  <section id="exp" class="section">
+    <div style="position:relative">
+      <div class="section-title-wrap">
+        <p class="section-eyebrow">Experience</p>
+        <h2 class="section-title">Pengalaman &amp; <em>Proyek</em></h2>
+      </div>
+    </div>
+    <div class="exp-list">
+
+      <!-- Pengalaman 1: UNESA -->
+      <div class="exp-item">
+        <div class="exp-period">2024 — Sekarang</div>
+        <div class="exp-right">
+          <h4>Mahasiswa Pendidikan Teknologi Informasi</h4>
+          <p class="exp-place">Universitas Negeri Surabaya (UNESA)</p>
+          <p class="exp-desc">Menempuh pendidikan S1 di program studi Pendidikan Teknologi Informasi. Aktif dalam berbagai proyek akademik yang berkaitan dengan pengembangan sistem, manajemen proyek, dan engineering.</p>
+          <div class="exp-gallery">
+            <div class="exp-img-wrap"><img src="unesa1.jpeg" alt="UNESA 1"></div>
+            <div class="exp-img-wrap"><img src="unesa2.jpg" alt="UNESA 2"></div>
+            <div class="exp-img-wrap"><img src="unesa3.jpg" alt="UNESA 3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengalaman 2: Campus Expo -->
+      <div class="exp-item">
+        <div class="exp-period">Jan 2025</div>
+        <div class="exp-right">
+          <h4>Panitia — Campus Expo SMALISKA 2025</h4>
+          <p class="exp-place">SMA Al-Islam Krian</p>
+          <p class="exp-desc">Berperan sebagai panitia dalam kegiatan Campus Expo SMA Al-Islam Krian 2025 bertema "Get the Light, Reach the Dream" yang dilaksanakan pada 20–21 Januari 2025. Kegiatan ini merupakan ajang expo kampus untuk memperkenalkan berbagai perguruan tinggi kepada siswa-siswi SMA.</p>
+          <div class="exp-gallery">
+            <div class="exp-img-wrap"><img src="panitia1.jpeg" alt="Campus Expo 1"></div>
+            <div class="exp-img-wrap"><img src="panitia2.jpeg" alt="Campus Expo 2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengalaman 3: Band Competition -->
+      <div class="exp-item">
+        <div class="exp-period">Jun 2023</div>
+        <div class="exp-right">
+          <h4>Sekretaris — Band Competition</h4>
+          <p class="exp-place">STIESIA Surabaya</p>
+          <p class="exp-desc">Berperan sebagai sekretaris band yang bertanggung jawab dalam mengatur administrasi, mendokumentasikan kegiatan, serta membantu koordinasi antar anggota. Pengalaman ini melatih kemampuan komunikasi, manajemen waktu, dan kerja tim dalam situasi yang dinamis.</p>
+          <div class="exp-gallery">
+            <div class="exp-img-wrap"><img src="band1.jpeg" alt="Band Competition 1"></div>
+            <div class="exp-img-wrap"><img src="band2.jpeg" alt="Band Competition 2"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- D — SKILL -->
+  <section id="skill" class="section">
+    <div style="position:relative">
+      <div class="section-title-wrap">
+        <p class="section-eyebrow">Skills</p>
+        <h2 class="section-title">Kemampuan &amp; <em>Keahlian</em></h2>
+      </div>
+    </div>
+    <div class="skill-layout">
+      <div>
+        <div class="skill-category">
+          <h4>Technical Skills</h4>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">Writing</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">Project Management</span><span class="skill-pct">82%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">UI/UX Design</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">Software Development</span><span class="skill-pct">78%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">Data Analysis</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-category">
+          <h4>Soft Skills</h4>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">Creativity</span><span class="skill-pct">95%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">Problem Solving</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">Communication</span><span class="skill-pct">88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span class="skill-name">Team Work</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+        </div>
+        <div class="skill-category" style="margin-top:2rem">
+          <h4>Tools &amp; Technologies</h4>
+          <div class="tag-cloud">
+            <span class="skill-tag">Canva</span>
+            <span class="skill-tag">CapCut</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Microsoft Office</span>
+            <span class="skill-tag">Snapseed</span>
+            <span class="skill-tag">Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="contact" class="section">
+    <div style="position:relative">
+      <div class="section-title-wrap">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-title">Mari <em>Terhubung</em></h2>
+      </div>
+    </div>
+    <div class="contact-layout">
+      <div>
+        <p class="contact-intro">
+          "Senang bertemu denganmu, mari berkolaborasi dan ciptakan sesuatu yang indah bersama."
+        </p>
+        <div class="contact-links">
+          <a href="https://www.instagram.com/karolieen__?igsh=Y3lxbndmaDJmM2ty" class="contact-link" target="_blank">
+            <div class="contact-link-icon">📸</div>
+            <div class="contact-link-info"><label>Instagram</label><p>@karolieen_</p></div>
+          </a>
+          <a href="mailto:karolinahesti.utami@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <div class="contact-link-info"><label>Email</label><p>karolinahesti.utami@gmail.com</p></div>
+          </a>
+          <a href="https://www.linkedin.com/in/karolina-hesti-utami-0583a2330?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="contact-link" target="_blank">
+            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-info"><label>LinkedIn</label><p>Karolina Hesti Utami</p></div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-quote">"She believed she could,<br>so she did."</div>
+        <div style="margin-top:1.5rem; text-align:center">
+          <p style="font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:300">
+            © 2026 · Karolina Hesti Utami · All Rights Reserved
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /main -->
+
+<div class="scroll-hint">
+  <span>Explore</span>
+  <div class="scroll-hint-line"></div>
+</div>
+
+<!-- MODAL SERTIFIKAT — PDF VIEWER -->
+<div id="modal-backdrop" onclick="closeModalOutside(event)">
+  <div id="modal-box">
+    <button id="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-pdf-area">
+      <div class="modal-pdf-placeholder" id="modal-pdf-placeholder">
+        <span style="font-size:2.5rem">📄</span>
+        <p>Belum ada file sertifikat</p>
+        <label class="modal-upload-btn">
+          Upload PDF Sertifikat
+          <input type="file" accept="application/pdf" style="display:none" onchange="uploadCertPdf(this)">
+        </label>
+      </div>
+      <p class="modal-pdf-name" id="modal-pdf-name"></p>
+      <iframe class="modal-pdf-preview" id="modal-pdf-frame" src=""></iframe>
+    </div>
+    <div class="modal-body">
+      <p class="modal-year" id="modal-year"></p>
+      <p class="modal-title" id="modal-title"></p>
+      <p class="modal-issuer" id="modal-issuer"></p>
+      <p class="modal-desc" id="modal-desc"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const certData = {
+    cert1: {
+      year: 'Jun 2023',
+      title: 'Juara 3 — Band Competition 2023',
+      issuer: 'STIESIA Surabaya',
+      desc: 'Berhasil meraih Juara 3 dalam ajang Band Competition 2023 yang diselenggarakan oleh Sekolah Tinggi Ilmu Ekonomi Indonesia Surabaya (STIESIA). Kompetisi ini diikuti oleh berbagai peserta dari berbagai sekolah dan perguruan tinggi di Surabaya.',
+      pdf: 'band competition.pdf'
+    },
+    cert2: {
+      year: 'November 2025',
+      title: 'Copyright Registration Letter — Tribuna',
+      issuer: 'Direktorat Jenderal Kekayaan Intelektual',
+      desc: 'Mendaftarkan dan memperoleh surat pencatatan hak cipta resmi untuk karya "Tribuna" dari Direktorat Jenderal Kekayaan Intelektual Republik Indonesia. Nomor Credential: EC002025191690.',
+      pdf: 'tribuna.pdf'
+    },
+    cert3: {
+      year: 'Desember 2025',
+      title: 'Publikasi Jurnal — Perancangan UI/UX Aplikasi Perpustakaan Digital Pustakara',
+      issuer: 'Jurnal Teknologi Pendidikan Dan Pembelajaran',
+      desc: 'Mempublikasikan penelitian berjudul "Perancangan UI/UX Aplikasi Perpustakaan Digital Pustakara dengan Metode Human-Centered Design" di Jurnal Teknologi Pendidikan Dan Pembelajaran pada Desember 2025.',
+      pdf: 'pustakara.pdf'
+    },
+    cert4: {
+      year: 'Desember 2024',
+      title: 'Peserta LKMM Pra-TD Informatika 2024',
+      issuer: 'Fakultas Teknik — Universitas Negeri Surabaya',
+      desc: 'Mengikuti kegiatan LKMM Pra-TD Informatika 2024 dengan tema "Shaping Character, Inspiring Minds" pada tanggal 14–15 Desember 2024 di Politeknik Penerbangan Surabaya. Nomor: 139465/UN38.5/KM.10.04/2024.',
+      pdf: 'lkkm pratd.pdf'
+    }
+  };
+
+  let currentCertId = null;
+
+  // ── CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursor-ring');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+    ring.style.left   = e.clientX + 'px';
+    ring.style.top    = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, .nav-item, .btn-gold, .cert-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+      cursor.style.background = 'var(--dusty)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      cursor.style.background = '#5a3a3a';
+    });
+  });
+
+  // ── SECTION NAVIGATION ──
+  function showSection(id) {
+    document.querySelectorAll('#main > section').forEach(s => {
+      s.style.display = 'none';
+      s.classList.remove('active');
+    });
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.display = 'block';
+      el.classList.add('active');
+      el.querySelectorAll('.skill-fill').forEach(b => {
+        b.style.animation = 'none';
+        b.offsetHeight;
+        b.style.animation = '';
+      });
+    }
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const navMap = {
+      home: 'nav-home', about: 'nav-about', cert: 'nav-cert',
+      exp: 'nav-exp', skill: 'nav-skill', contact: 'nav-contact'
+    };
+    if (navMap[id]) document.getElementById(navMap[id]).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // ── MODAL SERTIFIKAT (PDF) ──
+  function openModal(id) {
+    currentCertId = id;
+    const d = certData[id];
+    document.getElementById('modal-year').textContent   = d.year;
+    document.getElementById('modal-title').textContent  = d.title;
+    document.getElementById('modal-issuer').textContent = d.issuer;
+    document.getElementById('modal-desc').textContent   = d.desc;
+
+    const frame       = document.getElementById('modal-pdf-frame');
+    const placeholder = document.getElementById('modal-pdf-placeholder');
+    const pdfName     = document.getElementById('modal-pdf-name');
+
+    if (d.pdf) {
+      frame.src = d.pdf;
+      frame.style.display = 'block';
+      placeholder.style.display = 'none';
+      pdfName.style.display = 'block';
+    } else {
+      frame.src = '';
+      frame.style.display = 'none';
+      placeholder.style.display = 'flex';
+      pdfName.style.display = 'none';
+    }
+
+    document.getElementById('modal-backdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal-backdrop').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal-backdrop')) closeModal();
+  }
+
+  function uploadCertPdf(input) {
+    if (!input.files[0] || !currentCertId) return;
+    const file   = input.files[0];
+    const url    = URL.createObjectURL(file);
+    certData[currentCertId].pdf = url;
+
+    const frame       = document.getElementById('modal-pdf-frame');
+    const placeholder = document.getElementById('modal-pdf-placeholder');
+    const pdfName     = document.getElementById('modal-pdf-name');
+
+    frame.src = url;
+    frame.style.display = 'block';
+    placeholder.style.display = 'none';
+    pdfName.textContent = '📎 ' + file.name;
+    pdfName.style.display = 'block';
+  }
+
+  // init
+  showSection('home');
+  document.getElementById('nav-home').classList.add('active');
+</script>
+</body>
+</html>
